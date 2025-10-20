@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Garden - Learning Fun for Kids!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            min-height: 100vh;
+            color: #2e7d32;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .garden-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .garden-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #388e3c;
+        }
+
+        .garden-header p {
+            font-size: 1.2em;
+            color: #689f38;
+        }
+
+        /* Main Garden Map */
+        .garden-map {
+            position: relative;
+            height: 600px;
+            background: #81c784;
+            background-image: 
+                radial-gradient(circle at 20% 30%, #a5d6a7 20%, transparent 20%),
+                radial-gradient(circle at 80% 20%, #a5d6a7 15%, transparent 15%),
+                radial-gradient(circle at 40% 70%, #a5d6a7 25%, transparent 25%),
+                radial-gradient(circle at 70% 60%, #a5d6a7 18%, transparent 18%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .reading-nook {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .tree-stump {
+            width: 80px;
+            height: 60px;
+            background: #8d6e63;
+            border-radius: 10px;
+            margin: 0 auto 10px;
+        }
+
+        .book {
+            width: 60px;
+            height: 40px;
+            background: #ffeb3b;
+            border-radius: 5px;
+            margin: 0 auto;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Garden Areas */
+        .garden-area {
+            position: absolute;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            border: 3px solid transparent;
+            min-width: 150px;
+        }
+
+        .garden-area:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: #ffd54f;
+        }
+
+        .area-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .garden-area h3 {
+            margin-bottom: 5px;
+            color: #d84315;
+        }
+
+        .garden-area p {
+            font-size: 0.9em;
+            color: #5d4037;
+        }
+
+        /* Position the garden areas */
+        .math-meadow {
+            top: 20%;
+            left: 10%;
+            background: rgba(255, 245, 157, 0.95);
+        }
+
+        .word-woods {
+            top: 20%;
+            right: 10%;
+            background: rgba(197, 225, 165, 0.95);
+        }
+
+        .science-sprout {
+            top: 60%;
+            left: 15%;
+            background: rgba(129, 212, 250, 0.95);
+        }
+
+        .art-acre {
+            top: 60%;
+            right: 15%;
+            background: rgba(255, 204, 188, 0.95);
+        }
+
+        .history-hill {
+            bottom: 15%;
+            left: 40%;
+            background: rgba(206, 147, 216, 0.95);
+        }
+
+        .planet-pond {
+            top: 40%;
+            left: 40%;
+            background: rgba(128, 222, 234, 0.95);
+        }
+
+        /* Video Section */
+        .video-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-button {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #388e3c;
+        }
+
+        #categoryTitle {
+            text-align: center;
+            color: #d84315;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 200px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .video-title {
+            font-weight: bold;
+            color: #388e3c;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .video-description {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .garden-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #689f38;
+            font-size: 1.2em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .garden-map {
+                height: 400px;
+            }
+            
+            .garden-area {
+                padding: 10px;
+                min-width: 120px;
+            }
+            
+            .area-icon {
+                font-size: 1.8em;
+            }
+            
+            .garden-area h3 {
+                font-size: 0.9em;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Butterfly animation */
+        @keyframes flyButterfly {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(200px, -30px) rotate(180deg); }
+            75% { transform: translate(50px, 80px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="garden-header">
+            <h1>🌿 Welcome to the Knowledge Garden! 🌸</h1>
+            <p>Click on any garden area to explore learning videos!</p>
+        </header>
+
+        <!-- Main Garden Map -->
+        <div class="garden-map" id="mainMap">
+            <div class="reading-nook" id="readingNook">
+                <div class="tree-stump"></div>
+                <div class="book"></div>
+            </div>
+
+            <div class="garden-area math-meadow" data-category="math">
+                <div class="area-icon">🌻</div>
+                <h3>Math Meadow</h3>
+                <p>Where numbers bloom!</p>
+            </div>
+
+            <div class="garden-area word-woods" data-category="language">
+                <div class="area-icon">🌳</div>
+                <h3>Word Woods</h3>
+                <p>Forest of stories!</p>
+            </div>
+
+            <div class="garden-area science-sprout" data-category="science">
+                <div class="area-icon">🔬</div>
+                <h3>Science Sprout</h3>
+                <p>Discover secrets!</p>
+            </div>
+
+            <div class="garden-area art-acre" data-category="art">
+                <div class="area-icon">🎨</div>
+                <h3>Art Acre</h3>
+                <p>Create & color!</p>
+            </div>
+
+            <div class="garden-area history-hill" data-category="history">
+                <div class="area-icon">🏰</div>
+                <h3>History Hill</h3>
+                <p>Travel back in time!</p>
+            </div>
+
+            <div class="garden-area planet-pond" data-category="space">
+                <div class="area-icon">🪐</div>
+                <h3>Planet Pond</h3>
+                <p>Space wonders!</p>
+            </div>
+        </div>
+
+        <!-- Video Player Section -->
+        <div class="video-section hidden" id="videoSection">
+            <button class="back-button" id="backButton">← Back to Garden</button>
+            <h2 id="categoryTitle">Category Videos</h2>
+            <div class="video-grid" id="videoGrid">
+                <!-- Videos will be loaded here dynamically -->
+            </div>
+        </div>
+
+        <footer class="garden-footer">
+            <p>🌼 Learning is an adventure! 🌼</p>
+        </footer>
+    </div>
+
+    <script>
+        // Video database - Pre-curated YouTube educational content
+        const videoDatabase = {
+            math: [
+                {
+                    title: "Counting Fun with Numberblocks!",
+                    videoId: "2p3hXq3aMg4",
+                    description: "Learn to count with colorful Numberblocks friends!",
+                    channel: "Numberblocks"
+                },
+                {
+                    title: "Addition for Kids",
+                    videoId: "WT_wvvEvkw4",
+                    description: "Fun and easy way to learn addition!",
+                    channel: "Math Antics"
+                },
+                {
+                    title: "Shapes are Everywhere!",
+                    videoId: "yb4T4WLkM6Q",
+                    description: "Discover shapes all around us in this fun adventure!",
+                    channel: "Jack Hartmann"
+                },
+                {
+                    title: "Multiplication Magic",
+                    videoId: "EgjCLflI_DE",
+                    description: "Learn multiplication with fun songs and tricks!",
+                    channel: "Numberblocks"
+                }
+            ],
+            language: [
+                {
+                    title: "Phonics with Alphablocks",
+                    videoId: "tKQslNvM2sI",
+                    description: "Meet the Alphablocks and learn letter sounds!",
+                    channel: "Alphablocks"
+                },
+                {
+                    title: "Sight Words Adventure",
+                    videoId: "gR_qTw7d1hE",
+                    description: "Learn important reading words with fun characters!",
+                    channel: "Jack Hartmann"
+                },
+                {
+                    title: "The Very Hungry Caterpillar",
+                    videoId: "75NQK-Sm1YY",
+                    description: "Beautiful read-aloud of a classic story!",
+                    channel: "StorylineOnline"
+                },
+                {
+                    title: "ABC Song and More",
+                    videoId: "ezmsrB59mj8",
+                    description: "Sing along and learn the alphabet!",
+                    channel: "Super Simple Songs"
+                }
+            ],
+            science: [
+                {
+                    title: "Why Do We Blink?",
+                    videoId: "dQpbp8K1Vmo",
+                    description: "SciShow Kids explains why we blink our eyes!",
+                    channel: "SciShow Kids"
+                },
+                {
+                    title: "Amazing Animal Friends",
+                    videoId: "Y5A_Ow-5YRk",
+                    description: "See incredible animal friendships in nature!",
+                    channel: "National Geographic Kids"
+                },
+                {
+                    title: "The Water Cycle",
+                    videoId: "TWb4KlM2vts",
+                    description: "Learn how water moves around our planet!",
+                    channel: "Crash Course Kids"
+                },
+                {
+                    title: "Volcano Eruption Experiment",
+                    videoId: "UR7YpL-uFMY",
+                    description: "Fun and safe baking soda volcano experiment!",
+                    channel: "SciShow Kids"
+                }
+            ],
+            art: [
+                {
+                    title: "How to Draw a Butterfly",
+                    videoId: "YC8aGRo2T_c",
+                    description: "Draw a beautiful butterfly step by step!",
+                    channel: "Art for Kids Hub"
+                },
+                {
+                    title: "Easy Rainbow Painting",
+                    videoId: "Rm5D46l8fqo",
+                    description: "Create a colorful rainbow painting together!",
+                    channel: "Art for Kids Hub"
+                },
+                {
+                    title: "Baby Shark Dance",
+                    videoId: "XqZsoesa55w",
+                    description: "Sing and dance along with Baby Shark!",
+                    channel: "Pinkfong"
+                },
+                {
+                    title: "Paper Plate Lion Craft",
+                    videoId: "LQCU99L2p3Q",
+                    description: "Make a cute lion using a paper plate!",
+                    channel: "Super Simple Draw"
+                }
+            ],
+            history: [
+                {
+                    title: "Dinosaurs for Kids",
+                    videoId: "Jh7R9l6aBcU",
+                    description: "Learn about amazing dinosaurs that lived long ago!",
+                    channel: "Homeschool Pop"
+                },
+                {
+                    title: "Ancient Egypt Adventure",
+                    videoId: "6E7kF-7eX_c",
+                    description: "Explore the mysteries of Ancient Egypt!",
+                    channel: "Free School"
+                },
+                {
+                    title: "Knights and Castles",
+                    videoId: "dO8q1DkSs2A",
+                    description: "Discover life in medieval times!",
+                    channel: "Homeschool Pop"
+                },
+                {
+                    title: "The First Thanksgiving",
+                    videoId: "wFDSobNnfQs",
+                    description: "Learn about the first Thanksgiving story!",
+                    channel: "Free School"
+                }
+            ],
+            space: [
+                {
+                    title: "Solar System Tour",
+                    videoId: "libKVRa01L8",
+                    description: "Take a journey through our solar system!",
+                    channel: "National Geographic Kids"
+                },
+                {
+                    title: "The Planet Earth",
+                    videoId: "IW3m_4VkL_0",
+                    description: "Learn amazing facts about our home planet!",
+                    channel: "Peekaboo Kidz"
+                },
+                {
+                    title: "What is a Black Hole?",
+                    videoId: "RxU_6tY7API",
+                    description: "Discover the mysteries of black holes!",
+                    channel: "National Geographic Kids"
+                },
+                {
+                    title: "The Moon for Kids",
+                    videoId: "1Y1y7YK4D4E",
+                    description: "Learn all about Earth's moon!",
+                    channel: "Homeschool Pop"
+                }
+            ]
+        };
+
+        // DOM Elements
+        const mainMap = document.getElementById('mainMap');
+        const videoSection = document.getElementById('videoSection');
+        const backButton = document.getElementById('backButton');
+        const categoryTitle = document.getElementById('categoryTitle');
+        const videoGrid = document.getElementById('videoGrid');
+        const gardenAreas = document.querySelectorAll('.garden-area');
+
+        // Category titles mapping
+        const categoryTitles = {
+            math: "🌻 Math Meadow - Where Numbers Bloom!",
+            language: "🌳 Word Woods - Forest of Stories!",
+            science: "🔬 Science Sprout - Discover Secrets!",
+            art: "🎨 Art Acre - Create & Color!",
+            history: "🏰 History Hill - Travel Back in Time!",
+            space: "🪐 Planet Pond - Space Wonders!"
+        };
+
+        // Event Listeners
+        gardenAreas.forEach(area => {
+            area.addEventListener('click', () => {
+                const category = area.getAttribute('data-category');
+                showVideoSection(category);
+            });
+        });
+
+        backButton.addEventListener('click', showMainMap);
+
+        // Functions
+        function showVideoSection(category) {
+            // Hide main map, show video section
+            mainMap.classList.add('hidden');
+            videoSection.classList.remove('hidden');
+            
+            // Set category title
+            categoryTitle.textContent = categoryTitles[category] || 'Learning Videos';
+            
+            // Load videos for this category
+            loadVideos(category);
+        }
+
+        function showMainMap() {
+            videoSection.classList.add('hidden');
+            mainMap.classList.remove('hidden');
+            // Clear video grid when leaving
+            videoGrid.innerHTML = '';
+        }
+
+        function loadVideos(category) {
+            const videos = videoDatabase[category] || [];
+            videoGrid.innerHTML = '';
+            
+            if (videos.length === 0) {
+                videoGrid.innerHTML = '<p class="no-videos">No videos available for this category yet!</p>';
+                return;
+            }
+            
+            videos.forEach(video => {
+                const videoCard = createVideoCard(video);
+                videoGrid.appendChild(videoCard);
+            });
+        }
+
+        function createVideoCard(video) {
+            const card = document.createElement('div');
+            card.className = 'video-card';
+            
+            card.innerHTML = `
+                <iframe 
+                    class="video-player"
+                    src="https://www.youtube.com/embed/${video.videoId}?rel=0"
+                    title="${video.title}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+                <div class="video-title">${video.title}</div>
+                <div class="video-description">
+                    <strong>Channel:</strong> ${video.channel}<br>
+                    ${video.description}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Add some interactive fun
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add random butterfly animation
+            createButterflies();
+            
+            // Add click sound effect (optional)
+            gardenAreas.forEach(area => {
+                area.addEventListener('click', () => {
+                    // You could add a sound effect here
+                    console.log('Exploring:', area.querySelector('h3').textContent);
+                });
+            });
+        });
+
+        function createButterflies() {
+            const gardenMap = document.querySelector('.garden-map');
+            for (let i = 0; i < 3; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.innerHTML = '🦋';
+                butterfly.style.position = 'absolute';
+                butterfly.style.fontSize = '24px';
+                butterfly.style.zIndex = '1';
+                butterfly.style.animation = `flyButterfly ${15 + i * 5}s linear infinite`;
+                butterfly.style.left = Math.random() * 90 + '%';
+                butterfly.style.top = Math.random() * 90 + '%';
+                gardenMap.appendChild(butterfly);
+            }
+        }
+    </script>
+</body>
+</html>
